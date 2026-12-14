@@ -1,0 +1,63 @@
+/* Applied at document_start, before the first observer callback. Limit the
+   initial cover to thumbnail containers, leaving the player and avatars alone. */
+html:not([data-ycv-open]) :is(
+  ytd-thumbnail, yt-thumbnail-view-model, .ytThumbnailViewModelImage,
+  .shortsLockupViewModelHostThumbnailContainer, a#thumbnail,
+  a[href^="/watch"], a[href^="/shorts/"], a[href^="/playlist"]
+) img:is([src*=".ytimg.com/vi"], [srcset*=".ytimg.com/vi"]):not([data-ycv-ready]),
+html:not([data-ycv-open]) img[data-ycv-checking],
+img[data-ycv-filter="replace"] {
+  opacity: 0 !important;
+  transition: none !important;
+}
+img[data-ycv-filter="blur"] {
+  filter: blur(24px) brightness(.55) !important;
+  transform: scale(1.15) !important;
+  transition: none !important;
+}
+[data-ycv-box] {
+  overflow: hidden !important;
+  background-color: #19262b !important;
+  isolation: isolate;
+}
+[data-ycv-relative] { position: relative !important; }
+[data-ycv-hidden] { display: none !important; }
+[data-ycv-covered] ytd-expandable-metadata-renderer img[src*=".ytimg.com/vi"] {
+  visibility: hidden !important;
+}
+
+[data-ycv-box] > .ycv-cover {
+  position: absolute !important;
+  z-index: 50 !important;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  pointer-events: none;
+  text-align: center;
+  padding: 5px;
+  font: 500 12px/1.25 system-ui, sans-serif;
+  letter-spacing: .01em;
+  color: #f5faf9;
+}
+.ycv-cover > button {
+  appearance: none;
+  cursor: pointer;
+  pointer-events: auto;
+  background: #102124e8;
+  border: 1px solid #ffffff59;
+  border-radius: 18px;
+  font: 600 12px/1.4 system-ui, sans-serif;
+  padding: 6px 14px;
+  color: #effffb;
+}
+.ycv-cover > button:hover, .ycv-cover > button:focus-visible {
+  color: #102124;
+  background: #90f2d6;
+}
+[data-ycv-still] :is(video, ytd-moving-thumbnail-renderer, #mouseover-overlay,
+  .YtThumbnailViewModelAnimatedThumbnail, img[src*="/an_webp/"]),
+html[data-ycv-hover] :is(ytd-video-preview, ytd-thumbnail-overlay-hover-text-renderer) {
+  visibility: hidden !important;
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.onnx binary
+*.wasm binary
+
+# Preserve all checksummed upstream files byte-for-byte on checkout.
+extension/vendor/** -text linguist-vendored
+extension/model/** -text linguist-vendored
+extension/model/prompts.json -diff
+extension/vendor/*.mjs -diff

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Clean View</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="shared.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img width="38" height="38" src="icons/48.png" alt="">
+    <div><h1>YouTube Clean View</h1><span id="state">Локальный фильтр</span></div>
+    <input id="enabled" type="checkbox" role="switch" aria-label="Включить фильтр">
+  </header>
+  <fieldset id="controls" disabled>
+    <section>
+      <div class="row">
+        <label for="sensitivity" class="title">Чувствительность</label>
+        <output for="sensitivity" id="percent"></output>
+      </div>
+      <input type="range" id="sensitivity" min="0" max="100" step="1">
+      <div class="row ends"><span>Только явное</span><span>Даже намёки</span></div>
+      <div id="status" role="status">Открой YouTube, чтобы увидеть результат</div>
+    </section>
+    <section>
+      <div class="title" id="action">При срабатывании</div>
+      <div class="modes" role="radiogroup" aria-labelledby="action">
+        <label>
+          <input type="radio" name="mode" value="blur">
+          <svg viewBox="0 0 66 37" aria-hidden="true"><defs>
+            <filter id="b"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs><g filter="url(#b)"><path fill="#e7ae83" d="M0 0H65V30H0Z"/>
+          <path fill="#276078" d="M0 25 16 12 37 26 53 6 66 13V37H0Z"/>
+          <circle cx="34" cy="13" r="6" fill="#fff7bd"/></g></svg>
+          Размыть
+        </label>
+        <label>
+          <input type="radio" name="mode" value="replace">
+          <svg viewBox="0 0 66 37" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M23 18.5Q33 6 43 18.5Q33 31 23 18.5Z"/><circle cx="33" cy="18.5" r="3"/>
+            <path d="M24 10 42 27"/></g></svg>
+          Заглушка
+        </label>
+        <label>
+          <input type="radio" name="mode" value="hide">
+          <svg viewBox="0 0 66 37" aria-hidden="true" fill="currentColor"><rect x="7" y="6" width="16" height="10" rx="2"/>
+            <rect x="7" y="21" width="16" height="10" rx="2"/>
+            <path d="M28 9H57M28 13H44M28 24H57M28 28H44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Скрыть ролик
+        </label>
+      </div>
+      <p id="hint"></p>
+    </section>
+    <section class="options">
+      <label><input id="pending" type="checkbox">Прикрывать до проверки</label>
+      <label><input id="reveal" type="checkbox">Кнопка «Показать» на превью</label>
+      <label><input id="stopMotion" type="checkbox">Скрывать анимацию при наведении</label>
+    </section>
+  </fieldset>
+  <footer><span>MobileCLIP · на устройстве</span><button id="reset">Сбросить</button></footer>
+</body>
+</html>

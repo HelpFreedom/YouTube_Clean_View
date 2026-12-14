@@ -1,0 +1,24 @@
+# Build products and locally supplied samples
+/.build/
+/dist/
+/private/
+/samples/
+__pycache__/
+*.py[cod]
+
+# Only the two project guides belong in the root Markdown set
+/*.md
+!/README.md
+!/README.en.md
+
+# Local credentials, editor files and tooling
+.env
+.env.*
+*.pem
+*.key
+/.aws/
+/.codex/
+/.agents/
+/.idea/
+/.vscode/
+.DS_Store

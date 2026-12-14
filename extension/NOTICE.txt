@@ -1,0 +1,20 @@
+YouTube Clean View 0.1.0 — локальный исследовательский прототип
+
+Apple Machine Learning Research Model is licensed under the Apple Machine Learning Research Model License Agreement.
+Условия использования весов ограничены исследовательскими целями. См. model/LICENSE_MODELS.
+Используется преобразование MobileCLIP-S0 в ONNX из Xenova/mobileclip_s0.
+Исходные веса Apple преобразованы сторонним автором в формат ONNX.
+Визуальный энкодер из этого экспорта скопирован без изменений.
+Текстовые векторы рассчитаны с помощью квантованного текстового энкодера
+из того же экспорта. Никакого дополнительного обучения не проводилось.
+
+https://huggingface.co/apple/MobileCLIP-S0
+https://huggingface.co/Xenova/mobileclip_s0/tree/757d59c9c6870a76a4b0306f05f5061bca15c39f
+model/LICENSE_MODELS
+model/LICENSE
+model/ACKNOWLEDGEMENTS
+
+Microsoft ONNX Runtime Web 1.31.1 (MIT)
+https://github.com/microsoft/onnxruntime/tree/v1.31.1
+vendor/LICENSE
+vendor/ThirdPartyNotices.txt
